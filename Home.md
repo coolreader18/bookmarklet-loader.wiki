@@ -5,7 +5,9 @@ I have no idea how to make a wiki, so I'm just going to lay everything out on th
 What defines a bookmarklet in the eyes of the parser is two things:
 1. A multiline comment that starts with `/* @bookmarklet`.
 1. A chain of single line comments, starting with `// ==Bookmarklet` and ending with `// ==/Bookmarklet==`.
+
 Use the first one if you're developing a new bookmarklet, it's much simpler and allows you to start with `/* @bookmarklet @preserve` if you're using [UglifyJS2, 3 or ES](https://github.com/mishoo/UglifyJS) to minify it; if you minify it with `--comments` it'll keep it in the minified version.
+
 Once you've got that, you can add some metadata. The possible values are:
 * `@name <project name>`
 * `@author <project author>`
