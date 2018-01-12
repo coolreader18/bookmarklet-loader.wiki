@@ -24,6 +24,6 @@ In addition, there are two special options:
 
 These load a script or stylesheet into the current page, run it through the parser if it's a script, and then run your bookmarklet. In addition, you can also do `@script/style dir <script/stylesheet name> [<script/stylesheet version>], which fetches a JSON file from this repository and matches the name, replaces the url in it with either the given version or the most recent version...
 
-basically you can import them by name.
+basically, you can import scripts or stylesheets by name.
 
 ### TODO: How to use the BMLoader object
