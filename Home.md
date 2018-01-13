@@ -22,8 +22,18 @@ In addition, there are two special options:
 * `@script <script url>`
 * `@style <css url>`
 
-These load a script or stylesheet into the current page, run it through the parser if it's a script, and then run your bookmarklet. In addition, you can also do `@script/style dir <script/stylesheet name> [<script/stylesheet version>], which fetches a JSON file from this repository and matches the name, replaces the url in it with either the given version or the most recent version...
+These load a script or stylesheet into the current page, run it through the parser if it's a script, and then run your bookmarklet. In addition, you can also do `@script/style dir <script/stylesheet name> [<script/stylesheet version>]`, which fetches a JSON file from this repository and matches the name, replaces the url in it with either the given version or the most recent version...
 
 basically, you can import scripts or stylesheets by name.
 
-### TODO: How to use the BMLoader object
+## How to load a bookmarklet
+So, if you don't want to just use the [website](https://coolreader18.github.io/bookmarklet-loader), you can make your own loading system, here are the functions of `window.BMLoader`, in order of how frequently you'd use it:
+* `getGithub("<user>/<repo>/<path or not>/file.min.js")`: this gets the latest version of the given GitHub repository, then fetches the file from there with https://cdn.rawgit.com.
+* `loadBookmarklet/*or loadScript with v2.2.2 or above*/(<script url>)`: loads a bookmarklet straight from a url.
+* ``processScript(`<script text>`)``: Loads a bookmarklet just from its text.
+
+And other, non-loading functions:
+* ``parseScript(`<script text>`)``: Returns an object with information about the parsed bookmarklet.
+* `getGithub("<user>/<repo>/<path or not>/file.min.js")`: Returns a https://cdn.rawgit.com link to the file.
+
+### Warning: if you distribute the bookmarklet with `loadGithub`, and make a release for that repository from another branch that doesn't have the file, it will no longer work.
