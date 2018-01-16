@@ -36,4 +36,4 @@ And other, non-loading functions:
 * ``parseScript(`<script text>`)``: Returns an object with information about the parsed bookmarklet.
 * `getGithub("<user>/<repo>/<path or not>/file.min.js")`: Returns a https://cdn.rawgit.com link to the file.
 
-### Warning: if you distribute the bookmarklet with `loadGithub`, and make a release for that repository from another branch that doesn't have the file, it will no longer work.
+### Warning: if you distribute the bookmarklet with `loadGithub`, and make a release for that repository either from another branch that doesn't have the file or with the file location changed, it will no longer work.
